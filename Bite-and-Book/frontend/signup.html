@@ -36,9 +36,9 @@
 <div style="background-color:rgba(245, 230, 213, 0.6);width:40%;height:550px;border:3px solid #414B36;border-radius:20px;margin-left:410px;margin-top:40px;">
 
 
-        <form>
+        <form action="../backend/account.php" method="post">
             <h1 style="font-size:50px;text-align:center;margin-top:40px;">Sign Up</h1>
-
+            <input type="hidden" name="action-type" value="signup">
             <label for="username" style="font-size:24px;margin-left:80px;">First Name:</label>
 
             <input type="text" id="username" name="fname" style="width:50%;height:40px;margin-left:20px;margin-top:10px;border-radius:10px;border:1px solid #36332d;background-color:#FAF8F3;font-family:Roboto Slab;font-size:16px;padding-left:10px;">

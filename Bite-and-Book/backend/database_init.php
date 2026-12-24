@@ -1,0 +1,32 @@
+<?php
+$host="localhost";
+$username="root";
+$password="";
+$dbName="BiteBook";
+$con=mysqli_connect($host,$username,$password);
+if(!$con)
+    die("Connection failed: " . mysqli_connect_error()."<br>");
+
+$db="CREATE DATABASE IF NOT EXISTS BiteBook";
+if(mysqli_query($con,$db))
+    echo("DataBase Created successfully<br>");
+else
+    echo("DataBase failed".mysqli_error($con)."<br>");
+mysqli_close($con);
+$con=mysqli_connect($host,$username,$password,$dbName);
+if(!$con)
+    die("Connection failed: " . mysqli_connect_error()."<br>");
+$t1="CREATE TABLE IF NOT EXISTS Account (
+    account_id INT AUTO_INCREMENT PRIMARY KEY,
+    fname VARCHAR(20) NOT NULL,
+    lname VARCHAR(20) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('customer', 'admin') NOT NULL DEFAULT 'customer'
+)";
+if( !mysqli_query($con,$t1))
+ echo("error".mysqli_error($con));
+mysqli_close($con);
+
+
+?>
