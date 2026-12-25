@@ -26,7 +26,18 @@ $t1="CREATE TABLE IF NOT EXISTS Account (
 )";
 if( !mysqli_query($con,$t1))
  echo("error".mysqli_error($con));
-mysqli_close($con);
-
-
+$t2="CREATE TABLE IF NOT EXISTS Menu (
+menu_id INT AUTO_INCREMENT PRIMARY KEY,
+name varchar(50) NOT NULL,
+category varchar(50) NOT NULL,
+price DECIMAL(10,2) NOT NULL DEFAULT 0,
+calories INT ,
+protien DECIMAL(10,1),
+carbs DECIMAL(10,1),
+fat DECIMAL(10,1),
+image VARCHAR(255),
+description TEXT
+)";
+if( !mysqli_query($con,$t2))
+ echo("error".mysqli_error($con));
 ?>
