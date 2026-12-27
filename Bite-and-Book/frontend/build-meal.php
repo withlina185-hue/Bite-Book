@@ -24,6 +24,7 @@ while($rows=mysqli_fetch_assoc($result))
   <link rel="stylesheet" href="css/bite-pages.css">
   <link rel="stylesheet" href="css/bite-responsive.css">
   <link rel="stylesheet" href="css/navstyle.css">
+  <script>const ingredientRows = <?php echo json_encode($ingredientRows); ?>;</script>
   <script src="js/build-meal.js" defer></script>
 </head>
 <body class="bite-pages">
