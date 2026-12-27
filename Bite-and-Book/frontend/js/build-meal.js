@@ -2,20 +2,6 @@
 /*Leena Nofal*/
 "use strict";
 
-const ingredientRows = [
-  ["Chicken", "Protein", 320, 165, 31, 0, 3.6],
-  ["Beef", "Protein", 450, 250, 26, 0, 15],
-  ["Tofu", "Protein", 260, 144, 17, 3, 9],
-  ["Brown Rice", "Carbohydrates", 150, 123, 2.7, 26, 1],
-  ["Quinoa", "Carbohydrates", 220, 120, 4.4, 21, 1.9],
-  ["Broccoli", "Vegetables", 160, 35, 2.4, 7, 0.4],
-  ["Mixed Greens", "Vegetables", 130, 20, 2, 3, 0.2],
-  ["Avocado", "Extras", 290, 160, 2, 9, 15],
-  ["Feta", "Extras", 240, 265, 14, 4, 21],
-  ["Tahini", "Sauces", 190, 595, 17, 21, 54],
-  ["Lemon Dressing", "Sauces", 140, 190, 0, 6, 18]
-];
-
 const ingredients = [];
 
 for (const row of ingredientRows) {
@@ -26,10 +12,10 @@ for (const row of ingredientRows) {
     calories: row[3],
     protein: row[4],
     carbs: row[5],
-    fat: row[6]
+    fat: row[6],
+    id: row[7]
   });
 }
-
 const colors = {
   Protein: "#cda473",
   Carbohydrates: "#ddc897",
