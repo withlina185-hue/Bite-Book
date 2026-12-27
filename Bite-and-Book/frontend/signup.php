@@ -119,7 +119,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST")
   <span>Copyright © 2026 Bite & Book. All rights reserved.</span>
 </footer>
 <script>
-    const res = "<?php echo isset($res) ? $res : ''; ?>";
+    const res = "<?php echo $res; ?>";
     const msg = document.getElementById("msg");
     if (res === "User added successfully!") {
        window.location.href = "account.php";
