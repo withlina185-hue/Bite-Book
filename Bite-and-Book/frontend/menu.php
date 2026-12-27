@@ -348,7 +348,7 @@
             that matches your taste and lifestyle.
         </p>
 
-        <a href="build-meal.html">Build Your Meal</a>
+        <a href="build-meal.php">Build Your Meal</a>
 
     </section>
 

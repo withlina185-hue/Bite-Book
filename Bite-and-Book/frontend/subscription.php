@@ -16,7 +16,7 @@
 
 <header>
     <!--Navigation section-->
-    <a href="home.html">
+    <a href="home.php">
         <img src="image/logo2.jpg" alt="Bite & Book Logo" style="width:80px;height:80px">
     </a>
 
