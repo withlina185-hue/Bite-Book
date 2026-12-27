@@ -11,16 +11,16 @@
 <body>
     <!--Navigation section-->
     <header>
-        <a href="home.html"><img src="image/logo2.jpg" alt="Logo"style="width:80px;height:80px"></a>
+        <a href="home.php"><img src="image/logo2.jpg" alt="Logo"style="width:80px;height:80px"></a>
         <nav>
-            <a href="home.html">Home</a>
-            <a href="menu.html">Menu</a>
-            <a href="build-meal.html">Build Meal</a>
-            <a href="reservation.html">Reserve Table</a>
-            <a href="subscription.html" >Subscription</a>
-            <a href="about.html" class="active">About</a>
-            <a href="login.html">Login</a>
-            <a href="account.html">My Account</a>
+            <a href="home.php">Home</a>
+            <a href="menu.php">Menu</a>
+            <a href="build-meal.php">Build Meal</a>
+            <a href="reservation.php">Reserve Table</a>
+            <a href="subscription.php" >Subscription</a>
+            <a href="about.php" class="active">About</a>
+            <a href="login.php">Login</a>
+            <a href="account.php">My Account</a>
         </nav>
     </header>
 
