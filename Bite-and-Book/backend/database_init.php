@@ -43,4 +43,59 @@ description TEXT
 if( !mysqli_query($con,$t2))
  echo("error".mysqli_error($con));
 
+$t5="CREATE TABLE IF NOT EXISTS Ingredient (
+    ingredient_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE,
+    category VARCHAR(30) NOT NULL,
+    price_per_100g DECIMAL(10,2) NOT NULL,
+    calories_per_100g DECIMAL(6,1) NOT NULL,
+    protein_per_100g DECIMAL(5,1) NOT NULL,
+    carbs_per_100g DECIMAL(5,1) NOT NULL,
+    fat_per_100g DECIMAL(5,1) NOT NULL
+)";
+if(!mysqli_query($con,$t5))
+    echo("error".mysqli_error($con));
+
+$t6="CREATE TABLE IF NOT EXISTS Custom_Meal (
+    meal_id INT AUTO_INCREMENT PRIMARY KEY,
+    account_id INT NOT NULL,
+    meal_type ENUM('Bowl','Salad','Sandwich') NOT NULL,
+    total_weight INT NOT NULL,
+    total_price DECIMAL(10,2) NOT NULL,
+    is_favorite TINYINT(1) NOT NULL DEFAULT 0,
+    FOREIGN KEY (account_id) REFERENCES Account(account_id)
+)";
+if(!mysqli_query($con,$t6))
+    echo("error".mysqli_error($con));
+
+$t7="CREATE TABLE IF NOT EXISTS Meal_Ingredient (
+    meal_id INT NOT NULL,
+    ingredient_id INT NOT NULL,
+    weight_grams INT NOT NULL,
+    PRIMARY KEY (meal_id, ingredient_id),
+    FOREIGN KEY (meal_id) REFERENCES Custom_Meal(meal_id),
+    FOREIGN KEY (ingredient_id) REFERENCES Ingredient(ingredient_id)
+)";
+if(!mysqli_query($con,$t7))
+    echo("error".mysqli_error($con));
+
+
+
+
+
+    
+$q1="INSERT IGNORE INTO Ingredient (name,category,price_per_100g,calories_per_100g,protein_per_100g,carbs_per_100g,fat_per_100g) VALUES
+('Chicken','Protein',3.20,165,31,0,3.6),
+('Beef','Protein',4.50,250,26,0,15),
+('Tofu','Protein',2.60,144,17,3,9),
+('Brown Rice','Carbohydrates',1.50,123,2.7,26,1),
+('Quinoa','Carbohydrates',2.20,120,4.4,21,1.9),
+('Broccoli','Vegetables',1.60,35,2.4,7,0.4),
+('Mixed Greens','Vegetables',1.30,20,2,3,0.2),
+('Avocado','Extras',2.90,160,2,9,15),
+('Feta','Extras',2.40,265,14,4,21),
+('Tahini','Sauces',1.90,595,17,21,54),
+('Lemon Dressing','Sauces',1.40,190,0,6,18)";
+if(!mysqli_query($con,$q1))
+    echo("error".mysqli_error($con));
 ?>
