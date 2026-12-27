@@ -15,8 +15,7 @@ if($actType=="login")
             {
              echo "Invalid email format";
              
-            }
-             
+            }  
         else
             { 
                 $q0="SELECT email,password FROM Account WHERE email='$email'";
@@ -46,7 +45,6 @@ if($actType=="login")
                                 echo("Email not found");
 
                             }
-
                     }
             }
     }
