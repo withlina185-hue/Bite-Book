@@ -42,17 +42,5 @@ description TEXT
 )";
 if( !mysqli_query($con,$t2))
  echo("error".mysqli_error($con));
-$t3 = "CREATE TABLE IF NOT EXISTS Ingredient(
-    ingredient_id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(50) NOT NULL,
-    category VARCHAR(50) NOT NULL,
-    price_per_100g DECIMAL(10,2) NOT NULL DEFAULT 0,
-    protein_per_100g DECIMAL(10,1),
-    calories_per_100g DECIMAL(10,1),
-    carbs_per_100g DECIMAL(10,1),
-    fat_per_100g DECIMAL(10,1)
-)";
-if(!mysqli_query($con,$t3))
-    echo("ERROR".mysqli_error($con));
 
 ?>

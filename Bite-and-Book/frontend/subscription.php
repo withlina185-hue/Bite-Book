@@ -21,14 +21,14 @@
     </a>
 
     <nav>
-        <a href="home.html">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="build-meal.html">Build Meal</a>
-        <a href="reservation.html">Reserve Table</a>
-        <a href="subscription.html" class="active">Subscription</a>
-        <a href="about.html">About</a>
-        <a href="login.html">Login</a>
-        <a href="account.html">My Account</a>
+        <a href="home.php">Home</a>
+        <a href="menu.php">Menu</a>
+        <a href="build-meal.php">Build Meal</a>
+        <a href="reservation.php">Reserve Table</a>
+        <a href="subscription.php" class="active">Subscription</a>
+        <a href="about.php">About</a>
+        <a href="login.php">Login</a>
+        <a href="account.php">My Account</a>
     </nav>
 </header>
 
@@ -69,7 +69,7 @@
                     <li>Affordable monthly plan</li>
                 </ul>
 
-                <a href="login.html" class="plan-button">Subscribe Now</a>
+                <a href="login.php" class="plan-button">Subscribe Now</a>
             </div>
 
 
@@ -91,7 +91,7 @@
                     <li>Fresh ingredients every day</li>
                 </ul>
 
-                <a href="login.html" class="plan-button">Subscribe Now</a>
+                <a href="login.php" class="plan-button">Subscribe Now</a>
             </div>
 
 
@@ -116,7 +116,7 @@
                     <li>Flexible meal choices</li>
                 </ul>
 
-                <a href="login.html" class="plan-button">Subscribe Now</a>
+                <a href="login.php" class="plan-button">Subscribe Now</a>
             </div>
 
 
@@ -139,7 +139,7 @@
                     <li>More daily food options</li>
                 </ul>
 
-                <a href="login.html" class="plan-button">Subscribe Now</a>
+                <a href="login.php" class="plan-button">Subscribe Now</a>
             </div>
 
         </div>
