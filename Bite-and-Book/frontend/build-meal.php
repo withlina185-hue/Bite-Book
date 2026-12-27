@@ -1,3 +1,20 @@
+
+<?php
+$con=mysqli_connect("localhost","root","","BiteBook");
+if(!$con)
+    die("Connection failed: " . mysqli_connect_error());
+
+$ingredientRows=[];
+$result=mysqli_query($con,"SELECT * FROM Ingredient");
+while($rows=mysqli_fetch_assoc($result))
+{
+    $ingredientRows[]=[$rows["name"], $rows["category"], $rows["price_per_100g"]*100,
+        $rows["calories_per_100g"]*1, $rows["protein_per_100g"]*1,
+        $rows["carbs_per_100g"]*1, $rows["fat_per_100g"]*1, $rows["ingredient_id"]*1];
+}
+?>
+
+
 <!doctype html>
 <html lang="en">
 <head>
