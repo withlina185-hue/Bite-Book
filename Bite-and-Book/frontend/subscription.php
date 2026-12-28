@@ -1,7 +1,6 @@
 <?php
 session_start();
-echo "<pre>";
-print_r($_SESSION);
+echo "TEST NOOR";
 exit;
 $con = mysqli_connect("localhost", "root", "", "BiteBook");
 
