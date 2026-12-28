@@ -186,4 +186,5 @@ $q1="INSERT IGNORE INTO Ingredient (name,category,price_per_100g,calories_per_10
 ('Lemon Dressing','Sauces',1.40,190,0,6,18)";
 if(!mysqli_query($con,$q1))
     echo("error".mysqli_error($con));
+
 ?>
