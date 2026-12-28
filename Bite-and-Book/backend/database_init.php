@@ -31,7 +31,6 @@ $t1="CREATE TABLE IF NOT EXISTS Account (
 )";
 if( !mysqli_query($con,$t1))
  echo("error".mysqli_error($con));
-
 $t2 = "CREATE TABLE IF NOT EXISTS Menu (
     menu_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
