@@ -53,6 +53,7 @@ else
                 }
     }
 }
+mysqli_close($con);
 
 ?>
 <!DOCTYPE html>
