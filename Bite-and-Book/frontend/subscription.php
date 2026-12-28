@@ -1,7 +1,5 @@
 <?php
 session_start();
-echo "TEST NOOR";
-exit;
 $con = mysqli_connect("localhost", "root", "", "BiteBook");
 
 if (!$con) {
