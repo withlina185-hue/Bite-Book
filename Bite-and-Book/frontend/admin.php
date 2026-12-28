@@ -55,6 +55,8 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
             $price = $_POST['price'];
             $Protein = $_POST['Protein'];
             $Carbs = $_POST['Carbs'];
+            $calories = $_POST['calories'];
+            $fat = $_POST['fat'];
             $Description = $_POST['Description'];
             $dish_image = $_POST['dish_image'];
             $q0="SELECT name FROM menu WHERE name='$dish'";
@@ -72,7 +74,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
                     else 
                         {
 
-                    $q1 = "INSERT INTO menu (name, category, price, protein, Carbs, description, image) VALUES ('$dish', '$category', '$price', '$Protein', '$Carbs', '$Description', '$dish_image')";
+                    $q1 = "INSERT INTO menu (name, category, price, protein, Carbs,fat,calories, description, image) VALUES ('$dish', '$category', '$price', '$Protein', '$Carbs', '$fat', '$calories', '$Description', '$dish_image')";
                     if (!mysqli_query($con, $q1)) 
                         {
                             echo "Error: " . mysqli_error($con);
@@ -286,7 +288,16 @@ label{
                     <label for="Carbs" style="font-size:16px; margin-bottom:6px;">Carbohydrates Content (g)</label>
                     <input type="number" step="0.01" id="Carbs" name="Carbs" style="width:100%; height:36px; border-radius:6px; border:1px solid rgba(84, 45, 41, 0.55); background-color:#FAF8F3; font-family:'DM Sans', sans-serif; font-size:14px; padding:0 10px; box-sizing:border-box;">
                 </div>
-
+                <div style="flex:1; display:flex; flex-direction:column;">
+                <label for="calories" style="font-size:16px; margin-bottom:6px;">Calories (kcal)</label>
+                <input type="number" step="0.01" id="calories" name="calories" style="width:100%; height:36px; border-radius:6px; border:1px solid rgba(84, 45, 41, 0.55); background-color:#FAF8F3; font-family:'DM Sans', sans-serif; font-size:14px; padding:0 10px; box-sizing:border-box;">
+            </div>
+                </div>
+            <div style="display:flex; gap:14px; margin-bottom:16px;">
+                <div style="flex:1; display:flex; flex-direction:column;">
+                <label for="fat" style="font-size:16px; margin-bottom:6px;">Fat Content (g)</label>
+                <input type="number" step="0.01" id="fat" name="fat" style="width:100%; height:36px; border-radius:6px; border:1px solid rgba(84, 45, 41, 0.55); background-color:#FAF8F3; font-family:'DM Sans', sans-serif; font-size:14px; padding:0 10px; box-sizing:border-box;">
+            </div>
                 <div style="flex:1; display:flex; flex-direction:column;">
                     <label for="Description" style="font-size:16px; margin-bottom:6px;">Description</label>
                     <input type="text" id="Description" name="Description" style="width:100%; height:36px; border-radius:6px; border:1px solid rgba(84, 45, 41, 0.55); background-color:#FAF8F3; font-family:'DM Sans', sans-serif; font-size:14px; padding:0 10px; box-sizing:border-box;">
