@@ -43,9 +43,42 @@ $t2 = "CREATE TABLE IF NOT EXISTS Menu (
     fat DECIMAL(10,2),
     image VARCHAR(255),
     description TEXT
+
 )";
+
 if (!mysqli_query($con, $t2))
     echo("error" . mysqli_error($con));
+
+$qMenu="INSERT INTO Menu
+(name,category,price,calories,protein,carbs,fat,image,description)
+SELECT * FROM (
+    SELECT 'Grilled Beef Medallions' AS name,'main' AS category,8.50 AS price,460 AS calories,50 AS protein,35 AS carbs,18 AS fat,'image/r1.jpg' AS image,'Tender grilled beef served with creamy potato purée.' AS description
+    UNION ALL
+    SELECT 'Creamy Soup with Scallop','main',7.00,380,22,40,15,'image/r2.jpg','Delicious creamy soup with seared scallop and rosemary.'
+    UNION ALL
+    SELECT 'Spaghetti Carbonara','main',6.50,450,25,55,17,'image/r3.jpg','Creamy spaghetti prepared with delicious ingredients.'
+    UNION ALL
+    SELECT 'Fresh Garden Salad','salad',4.50,220,8,20,12,'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800','Fresh vegetables with a light and delicious dressing.'
+    UNION ALL
+    SELECT 'Healthy Chicken Bowl','bowl',6.00,390,35,42,10,'https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=800','Grilled chicken with rice and fresh vegetables.'
+    UNION ALL
+    SELECT 'Fresh Orange Juice','drinks',2.00,110,2,26,0,'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800','Freshly squeezed orange juice with no added sugar.'
+    UNION ALL
+    SELECT 'Creamy Mushroom Chicken Rice','main',7.50,520,38,55,16,'image/M4.jpg','Tender chicken and fresh mushrooms served with creamy sauce and rice.'
+    UNION ALL
+    SELECT 'Chicken Biryani','main',7.00,490,32,62,12,'image/M2.jpg','Fragrant basmati rice cooked with tender chicken and aromatic spices.'
+    UNION ALL
+    SELECT 'Tomato Basil Pasta','main',5.50,560,40,58,19,'image/M3.jpg','Delicious pasta with grilled chicken, fresh tomato and creamy sauce.'
+    UNION ALL
+    SELECT 'Avocado Banana Smoothie','drinks',3.50,250,5,32,13,'image/M1.jpg','A creamy and refreshing smoothie made with fresh avocado and banana.'
+) AS new_meals
+WHERE NOT EXISTS (
+    SELECT 1 FROM Menu WHERE Menu.name = new_meals.name
+)";
+
+if(!mysqli_query($con,$qMenu))
+    echo("error".mysqli_error($con));
+
 
 $t3 = "CREATE TABLE IF NOT EXISTS Subscription (
     sub_id INT AUTO_INCREMENT PRIMARY KEY,
