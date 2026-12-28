@@ -16,6 +16,8 @@ mysqli_close($con);
 $con=mysqli_connect($host,$username,$password,$dbName);
 if(!$con)
     die("Connection failed: " . mysqli_connect_error()."<br>");
+
+
 $t1="CREATE TABLE IF NOT EXISTS Account (
     account_id INT AUTO_INCREMENT PRIMARY KEY,
     fname VARCHAR(20) NOT NULL,
