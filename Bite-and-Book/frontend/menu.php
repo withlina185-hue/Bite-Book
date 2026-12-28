@@ -1,3 +1,19 @@
+<?php
+$con = mysqli_connect("localhost", "root", "", "BiteBook");
+
+if (!$con) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+$query = "SELECT * FROM Menu";
+$result = mysqli_query($con, $query);
+
+if (!$result) {
+    die("Query failed: " . mysqli_error($con));
+}
+?>
+
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -89,250 +105,40 @@
 
         <div class="menu-grid">
 
-            <!-- Meal 1 -->
-            <article class="menu-card" data-category="main">
+             <?php
+              while ($meal = mysqli_fetch_assoc($result)) {
+              ?>
 
-                <img src="image/r1.jpg" alt="Grilled Beef Medallions">
+               <article class="menu-card" data-category="<?php echo $meal['category']; ?>">
 
-                <div class="menu-card-content">
-
-                    <h3>Grilled Beef Medallions</h3>
-
-                    <p>
-                        Tender grilled beef served with creamy potato purée.
-                    </p>
-
-                    <div class="meal-price">8.50 JD</div>
-
-                    <div class="meal-nutrition">
-                        <span><strong>460</strong>Calories</span>
-                        <span><strong>50g</strong>Protein</span>
-                        <span><strong>35g</strong>Carbs</span>
-                        <span><strong>18g</strong>Fat</span>
-                    </div>
-
-                </div>
-            </article>
-
-            <article class="menu-card" data-category="main">
-
-                <img src="image/r2.jpg" alt="Creamy Soup">
-
-                <div class="menu-card-content">
-
-                    <h3>Creamy Soup with Scallop</h3>
-
-                    <p>
-                        Delicious creamy soup with seared scallop and rosemary.
-                    </p>
-
-                    <div class="meal-price">7.00 JD</div>
-
-                    <div class="meal-nutrition">
-                        <span><strong>380</strong>Calories</span>
-                        <span><strong>22g</strong>Protein</span>
-                        <span><strong>40g</strong>Carbs</span>
-                        <span><strong>15g</strong>Fat</span>
-                    </div>
-
-                </div>
-            </article>
-            
-            <article class="menu-card" data-category="main">
-
-                <img src="image/r3.jpg" alt="Spaghetti Carbonara">
-
-                <div class="menu-card-content">
-
-                    <h3>Spaghetti Carbonara</h3>
-
-                    <p>
-                        Creamy spaghetti prepared with delicious ingredients.
-                    </p>
-
-                    <div class="meal-price">6.50 JD</div>
-
-                    <div class="meal-nutrition">
-                        <span><strong>450</strong>Calories</span>
-                        <span><strong>25g</strong>Protein</span>
-                        <span><strong>55g</strong>Carbs</span>
-                        <span><strong>17g</strong>Fat</span>
-                    </div>
-
-                </div>
-            </article>
-
-            <article class="menu-card" data-category="salad">
-
-                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800" alt="Fresh Garden Salad">
-
-                <div class="menu-card-content">
-
-                    <h3>Fresh Garden Salad</h3>
-
-                    <p>
-                        Fresh vegetables with a light and delicious dressing.
-                    </p>
-
-                    <div class="meal-price">4.50 JD</div>
-
-                    <div class="meal-nutrition">
-                        <span><strong>220</strong>Calories</span>
-                        <span><strong>8g</strong>Protein</span>
-                        <span><strong>20g</strong>Carbs</span>
-                        <span><strong>12g</strong>Fat</span>
-                    </div>
-
-                </div>
-            </article>
-
-            <article class="menu-card" data-category="bowl">
-
-                <img src="https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=800" alt="Healthy Chicken Bowl">
-
-                <div class="menu-card-content">
-
-                    <h3>Healthy Chicken Bowl</h3>
-
-                    <p>
-                        Grilled chicken with rice and fresh vegetables.
-                    </p>
-
-                    <div class="meal-price">6.00 JD</div>
-
-                    <div class="meal-nutrition">
-                        <span><strong>390</strong>Calories</span>
-                        <span><strong>35g</strong>Protein</span>
-                        <span><strong>42g</strong>Carbs</span>
-                        <span><strong>10g</strong>Fat</span>
-                    </div>
-
-                </div>
-            </article>
-
-            <article class="menu-card" data-category="drinks">
-
-                <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800" alt="Fresh Juice">
-
-                <div class="menu-card-content">
-
-                    <h3>Fresh Orange Juice</h3>
-
-                    <p>
-                        Freshly squeezed orange juice with no added sugar.
-                    </p>
-
-                    <div class="meal-price">2.00 JD</div>
-
-                    <div class="meal-nutrition">
-                        <span><strong>110</strong>Calories</span>
-                        <span><strong>2g</strong>Protein</span>
-                        <span><strong>26g</strong>Carbs</span>
-                        <span><strong>0g</strong>Fat</span>
-                    </div>
-              
-                </div>
-            </article>
-
-<article class="menu-card" data-category="main">
-
-    <img src="image/M4.jpg" alt="Creamy Mushroom Chicken Rice">
+         <img src="<?php echo htmlspecialchars($meal['image']); ?>"
+         alt="<?php echo htmlspecialchars($meal['name']); ?>">
 
     <div class="menu-card-content">
 
-        <h3>Creamy Mushroom Chicken Rice</h3>
+        <h3><?php echo htmlspecialchars($meal['name']); ?></h3>
 
         <p>
-            Tender chicken and fresh mushrooms served with creamy sauce and rice.
+            <?php echo htmlspecialchars($meal['description']); ?>
         </p>
 
-        <div class="meal-price">7.50 JD</div>
+        <div class="meal-price">
+            <?php echo number_format($meal['price'], 2); ?> JD
+        </div>
 
         <div class="meal-nutrition">
-            <span><strong>520</strong>Calories</span>
-            <span><strong>38g</strong>Protein</span>
-            <span><strong>55g</strong>Carbs</span>
-            <span><strong>16g</strong>Fat</span>
+            <span><strong><?php echo $meal['calories']; ?></strong>Calories</span>
+            <span><strong><?php echo $meal['protein']; ?>g</strong>Protein</span>
+            <span><strong><?php echo $meal['carbs']; ?>g</strong>Carbs</span>
+            <span><strong><?php echo $meal['fat']; ?>g</strong>Fat</span>
         </div>
 
     </div>
 </article>
 
-            
-<article class="menu-card" data-category="main">
-
-    <img src="image/M2.jpg" alt="Chicken Biryani">
-
-    <div class="menu-card-content">
-
-        <h3>Chicken Biryani</h3>
-
-        <p>
-            Fragrant basmati rice cooked with tender chicken and aromatic spices.
-        </p>
-
-        <div class="meal-price">7.00 JD</div>
-
-        <div class="meal-nutrition">
-            <span><strong>490</strong>Calories</span>
-            <span><strong>32g</strong>Protein</span>
-            <span><strong>62g</strong>Carbs</span>
-            <span><strong>12g</strong>Fat</span>
-        </div>
-
-    </div>
-</article>
-
-
-
-<article class="menu-card" data-category="main">
-
-    <img src="image/M3.jpg" alt="Tomato Basil Pasta">
-
-    <div class="menu-card-content">
-
-        <h3>Tomato Basil Pasta</h3>
-
-        <p>
-            Delicious pasta with grilled chicken, fresh tomato and creamy sauce.
-        </p>
-
-        <div class="meal-price">5.50 JD</div>
-
-        <div class="meal-nutrition">
-            <span><strong>560</strong>Calories</span>
-            <span><strong>40g</strong>Protein</span>
-            <span><strong>58g</strong>Carbs</span>
-            <span><strong>19g</strong>Fat</span>
-        </div>
-
-    </div>
-</article>
-
-
-<article class="menu-card" data-category="drinks">
-
-    <img src="image/M1.jpg" alt="Avocado Banana Smoothie">
-
-    <div class="menu-card-content">
-
-        <h3>Avocado Banana Smoothie</h3>
-
-        <p>
-            A creamy and refreshing smoothie made with fresh avocado and banana.
-        </p>
-
-        <div class="meal-price">3.50 JD</div>
-
-        <div class="meal-nutrition">
-            <span><strong>250</strong>Calories</span>
-            <span><strong>5g</strong>Protein</span>
-            <span><strong>32g</strong>Carbs</span>
-            <span><strong>13g</strong>Fat</span>
-        </div>
-
-    </div>
-</article>
+<?php
+}
+?>
 
         </div>
 
