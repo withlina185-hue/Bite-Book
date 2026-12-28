@@ -6,7 +6,6 @@ $dbName="BiteBook";
 $con=mysqli_connect($host,$username,$password,$dbName);
 if(!$con)
     die("Connection failed: " . mysqli_connect_error()."<br>");
-$q1="SELECT * FROM ";
 
 ?>
 <!DOCTYPE html>
@@ -17,12 +16,12 @@ $q1="SELECT * FROM ";
     border-collapse: collapse;
     width: 100%;
     border: 1px solid #542D29;
-    border-radius: 10px;
 }
 th, td {
     border: 1px solid #542D29;
     padding: 10px;
     text-align: left;
+   
 }
   </style>
     <title> Home - Bite & Book</title><!--Ghazal Radideh-->
@@ -43,9 +42,13 @@ th, td {
 <h2 style="margin-left: 20px;color:#542D29;
     font-family: 'Playfair Display', serif;
     font-weight: 20px;
-    font-size: 40px;">Welcome to the Admin Page</h2>
-<div style="width:100%;height: 250px;display: flex;justify-content: center;align-items: center;background-color:white;border:2px solid #542D29;border-radius: 10px;margin-top: 20px;">
-<table style="width: 90%;height: 80%;text-align: center;">
+    font-size: 40px;margin-top:10px;margin-bottom:10px;">Welcome to the Admin Page</h2>
+<div style="width:100%;min-height:300px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;background-color:white;border:2px solid #542D29;border-radius:10px;margin-top:20px;padding:24px;box-sizing:border-box;">
+    <div style="width:90%;text-align:left;margin-bottom:16px;margin: top 5px;">
+        <h4 style="font-family:'Playfair Display',serif;font-weight:bold;font-size:30px;color:#542D29;margin:0 0 5px 0;">Reservations for today</h4>
+        <p style="font-family:'Playfair Display',serif;font-size:18px;color:#542D29;margin:0;opacity:0.85;">You can view all reservations for today in the table below.</p>
+    </div>
+<table style="width: 90%;height: 50%;text-align: center;">
     <tr>
         
         <th >First Name</th>
@@ -64,6 +67,17 @@ th, td {
         echo "</tr>";
     }
     ?>
+    </table>
+</div>
+<div style="display:flex; gap:20px; width:100%; align-items:stretch;">
+    <div style="flex:1; background:#fff; border:2px solid #542D29; border-radius:10px; padding:20px;">
+        
+    </div>
+
+    <div style="flex:1; background:#fff; border:2px solid #542D29; border-radius:10px; padding:20px;">
+    </div>
+</div>
+    
 </table>
 </div>
 </body>
