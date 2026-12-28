@@ -45,7 +45,7 @@ th, td {
     font-weight: 20px;
     font-size: 40px;">Welcome to the Admin Page</h2>
 <div style="width:100%;height: 250px;display: flex;justify-content: center;align-items: center;background-color:white;border:2px solid #542D29;border-radius: 10px;margin-top: 20px;">
-<table style="width: 80%;height: 80%;text-align: center;">
+<table style="width: 90%;height: 80%;text-align: center;">
     <tr>
         
         <th >First Name</th>
