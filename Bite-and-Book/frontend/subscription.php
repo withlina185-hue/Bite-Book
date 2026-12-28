@@ -94,7 +94,11 @@ if (isset($_POST["subscribe"])) {
 </header>
 
 <main>
-
+    <?php
+        if (isset($_GET["success"])) {
+          echo "<p>Subscription added successfully!</p>";
+        }
+    ?>
     <section class="subscription-hero">
         <h1>Our Subscription Plans</h1>
         <p>
