@@ -53,7 +53,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
             $dish = $_POST['dish'];
             $category = $_POST['category'];
             $price = $_POST['price'];
-            $Protien = $_POST['Protien'];
+            $Protein = $_POST['Protein'];
             $Carbs = $_POST['Carbs'];
             $Description = $_POST['Description'];
             $dish_image = $_POST['dish_image'];
@@ -72,7 +72,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST')
                     else 
                         {
 
-                    $q1 = "INSERT INTO menu (name, category, price, protien, Carbs, description, image) VALUES ('$dish', '$category', '$price', '$Protien', '$Carbs', '$Description', '$dish_image')";
+                    $q1 = "INSERT INTO menu (name, category, price, protein, Carbs, description, image) VALUES ('$dish', '$category', '$price', '$Protein', '$Carbs', '$Description', '$dish_image')";
                     if (!mysqli_query($con, $q1)) 
                         {
                             echo "Error: " . mysqli_error($con);
@@ -277,8 +277,8 @@ label{
                 </div>
 
                 <div style="flex:1; display:flex; flex-direction:column;">
-                    <label for="Protien" style="font-size:16px; margin-bottom:6px;">Protein Content (g)</label>
-                    <input type="number" step="0.01" id="Protien" name="Protien" style="width:100%; height:36px; border-radius:6px; border:1px solid rgba(84, 45, 41, 0.55); background-color:#FAF8F3; font-family:'DM Sans', sans-serif; font-size:14px; padding:0 10px; box-sizing:border-box;">
+                    <label for="Protein" style="font-size:16px; margin-bottom:6px;">Protein Content (g)</label>
+                    <input type="number" step="0.01" id="Protein" name="Protein" style="width:100%; height:36px; border-radius:6px; border:1px solid rgba(84, 45, 41, 0.55); background-color:#FAF8F3; font-family:'DM Sans', sans-serif; font-size:14px; padding:0 10px; box-sizing:border-box;">
                 </div>
             </div>
             <div style="display:flex; gap:14px; margin-bottom:16px;">
@@ -350,14 +350,14 @@ label{
         <th >Description</th>
     </tr>
     <?php
-    $q1="SELECT name,category,price,protien,Carbs,calories,fat,image,description FROM menu";
+    $q1="SELECT name,category,price,protein,Carbs,calories,fat,image,description FROM menu";
     $result=mysqli_query($con,$q1);
     while($row=mysqli_fetch_assoc($result)){
         echo "<tr>";
         echo "<td>".$row['name']."</td>";
         echo "<td>".$row['category']."</td>";
         echo "<td>".$row['price']."</td>";
-        echo "<td>".$row['protien']."</td>";
+        echo "<td>".$row['protein']."</td>";
         echo "<td>".$row['Carbs']."</td>";
         echo "<td>".$row['calories']."</td>";
         echo "<td>".$row['fat']."</td>";
