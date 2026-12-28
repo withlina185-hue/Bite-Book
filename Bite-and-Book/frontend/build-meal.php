@@ -1,5 +1,5 @@
-session_start();
 <?php
+session_start();
 $con=mysqli_connect("localhost","root","","BiteBook");
 if(!$con)
     die("Connection failed: " . mysqli_connect_error());
