@@ -1,3 +1,65 @@
+<?php
+session_start();
+
+$con = mysqli_connect("localhost", "root", "", "BiteBook");
+
+if (!$con) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+$message = "";
+if (isset($_POST["subscribe"])) {
+
+    if (!isset($_SESSION["account_id"])) {
+        header("Location: login.php");
+        exit;
+    }
+
+    $plans = [
+        "Starter" => [50, 20],
+        "Balanced" => [100, 40],
+        "Premium" => [175, 60],
+        "Complete" => [250, 90]
+    ];
+
+    $plan = $_POST["plan_type"];
+
+    if (isset($plans[$plan])) {
+
+        $account_id = (int) $_SESSION["account_id"];
+        $price = $plans[$plan][0];
+        $meals = $plans[$plan][1];
+
+        $start_date = date("Y-m-d");
+        $end_date = date("Y-m-d", strtotime("+1 month"));
+
+        $query = "INSERT INTO Subscription
+        (account_id, plan_type, price, start_date, end_date, meals_total, meals_remaining)
+        VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        $stmt = mysqli_prepare($con, $query);
+
+        mysqli_stmt_bind_param(
+            $stmt,
+            "isdssii",
+            $account_id,
+            $plan,
+            $price,
+            $start_date,
+            $end_date,
+            $meals,
+            $meals
+        );
+
+        if (mysqli_stmt_execute($stmt)) {
+            header("Location: subscription.php?success=1");
+            exit;
+        } else {
+            $message = "Subscription failed: " . mysqli_error($con);
+        }
+    }
+}
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -69,7 +131,10 @@
                     <li>Affordable monthly plan</li>
                 </ul>
 
-                <a href="login.php" class="plan-button">Subscribe Now</a>
+                <form method="POST" action="subscription.php">
+    <input type="hidden" name="plan_type" value="Starter">
+    <button type="submit" name="subscribe" class="plan-button">Subscribe Now</button>
+</form>
             </div>
 
 
@@ -91,7 +156,10 @@
                     <li>Fresh ingredients every day</li>
                 </ul>
 
-                <a href="login.php" class="plan-button">Subscribe Now</a>
+                <form method="POST" action="subscription.php">
+    <input type="hidden" name="plan_type" value="Balanced">
+    <button type="submit" name="subscribe" class="plan-button">Subscribe Now</button>
+</form>
             </div>
 
 
@@ -116,7 +184,10 @@
                     <li>Flexible meal choices</li>
                 </ul>
 
-                <a href="login.php" class="plan-button">Subscribe Now</a>
+                <form method="POST" action="subscription.php">
+    <input type="hidden" name="plan_type" value="Premium">
+    <button type="submit" name="subscribe" class="plan-button">Subscribe Now</button>
+</form>
             </div>
 
 
@@ -139,7 +210,10 @@
                     <li>More daily food options</li>
                 </ul>
 
-                <a href="login.php" class="plan-button">Subscribe Now</a>
+                <form method="POST" action="subscription.php">
+    <input type="hidden" name="plan_type" value="Complete">
+    <button type="submit" name="subscribe" class="plan-button">Subscribe Now</button>
+</form>
             </div>
 
         </div>
