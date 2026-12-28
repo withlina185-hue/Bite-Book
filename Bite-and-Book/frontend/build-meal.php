@@ -4,7 +4,11 @@ $con=mysqli_connect("localhost","root","","BiteBook");
 if(!$con)
     die("Connection failed: " . mysqli_connect_error());
 
-$_SESSION["account_id"]=1;   // مؤقت للتجربة، امسحيه لما login يصير يحفظ المستخدم
+if(!isset($_SESSION["account_id"]))
+{
+    header("Location: login.php");
+    exit;
+}
 $res="";
 
 if($_SERVER["REQUEST_METHOD"]=="POST" && !empty($_POST["grams"]))
