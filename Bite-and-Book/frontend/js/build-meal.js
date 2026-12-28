@@ -303,24 +303,15 @@ for (const input of typeInputs) {
   input.addEventListener("change", update);
 }
 
-get("add-cart").addEventListener("click", function () {
-  try {
-    const meal = renderSummary();
-    const savedBag = localStorage.getItem(bagKey);
-    let bag = [];
+get("order-form").addEventListener("submit", function () {
+  const type = document.querySelector('[name="meal-type"]:checked').value;
+  let html = `<input type="hidden" name="meal-type" value="${type}">`;
 
-    if (savedBag !== null) {
-      bag = JSON.parse(savedBag);
-    }
-
-    bag.push(meal);
-    localStorage.setItem(bagKey, JSON.stringify(bag));
-
-    get("meal-status").textContent = meal.name + " added to your bag.";
-    get("view-bag").hidden = false;
-  } catch {
-    get("meal-status").textContent = "Your bag could not be saved.";
+  for (const [index, grams] of weights) {
+    html += `<input type="hidden" name="grams[${ingredients[index].id}]" value="${grams}">`;
   }
+
+  get("hidden-inputs").innerHTML = html;
 });
 
 update();
