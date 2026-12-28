@@ -106,7 +106,7 @@ $t4 = "CREATE TABLE IF NOT EXISTS Reservation(
     pre_choice ENUM('yes','no') NOT NULL,
     FOREIGN KEY (account_id) REFERENCES Account(account_id)
 )";
-if (!mysqli_query($con, $t3)) {
+if (!mysqli_query($con, $t4)) {
     echo("error" . mysqli_error($con));
 }
 
@@ -148,8 +148,27 @@ $t7="CREATE TABLE IF NOT EXISTS Meal_Ingredient (
 if(!mysqli_query($con,$t7))
     echo("error".mysqli_error($con));
 
+$t8="CREATE TABLE IF NOT EXISTS Orders (
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
+    account_id INT NOT NULL,
+    order_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(20) NOT NULL DEFAULT 'pending',
+    total_price DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (account_id) REFERENCES Account(account_id)
+)";
+if(!mysqli_query($con,$t8))
+    echo("error".mysqli_error($con));
 
-
+$t9="CREATE TABLE IF NOT EXISTS Order_Custom_Meal (
+    order_id INT NOT NULL,
+    meal_id INT NOT NULL,
+    unit_price DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY (order_id, meal_id),
+    FOREIGN KEY (order_id) REFERENCES Orders(order_id),
+    FOREIGN KEY (meal_id) REFERENCES Custom_Meal(meal_id)
+)";
+if(!mysqli_query($con,$t9))
+    echo("error".mysqli_error($con));
 
 
     
