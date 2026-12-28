@@ -4,6 +4,7 @@ $username="root";
 $password="";
 $dbName="BiteBook";
 $con=mysqli_connect($host,$username,$password);
+
 if(!$con)
     die("Connection failed: " . mysqli_connect_error()."<br>");
 
@@ -12,10 +13,14 @@ if(mysqli_query($con,$db))
     echo("DataBase Created successfully<br>");
 else
     echo("DataBase failed".mysqli_error($con)."<br>");
+
 mysqli_close($con);
+
 $con=mysqli_connect($host,$username,$password,$dbName);
 if(!$con)
     die("Connection failed: " . mysqli_connect_error()."<br>");
+
+
 $t1="CREATE TABLE IF NOT EXISTS Account (
     account_id INT AUTO_INCREMENT PRIMARY KEY,
     fname VARCHAR(20) NOT NULL,
@@ -42,6 +47,23 @@ description TEXT
 )";
 if( !mysqli_query($con,$t2))
  echo("error".mysqli_error($con));
+
+//reservation table
+$t3 = "CREATE TABLE IF NOT EXISTS Reservation(
+    res_id INT AUTO_INCREMENT PRIMARY KEY,
+    account_id INT NOT NULL,
+    res_date DATE NOT NULL,
+    res_time TIME NOT NULL,
+    guest_number INT NOT NULL CHECK (guest_number >= 1),
+    status ENUM('pending','confirmed','cancelled') NOT NULL DEFAULT 'pending',
+    pre_choice ENUM('yes','no') NOT NULL,
+    FOREIGN KEY (account_id) REFERENCES Account(account_id)
+)";
+if (!mysqli_query($con, $t3)) {
+    echo("error" . mysqli_error($con));
+}
+
+
 
 $t5="CREATE TABLE IF NOT EXISTS Ingredient (
     ingredient_id INT AUTO_INCREMENT PRIMARY KEY,
