@@ -1,4 +1,5 @@
 <?php
+session_start();
 $host="localhost";
 $username="root";
 $password="";
@@ -35,8 +36,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST")
                             {
                         $q1 = "INSERT INTO Account (fname, lname, email, password) VALUES ('$fname', '$lname', '$email', '$password')";
                         if (mysqli_query($con, $q1)) 
-                            {
-                                $res="User added successfully!";
+                            {   $_SESSION["account_id"] = mysqli_insert_id($con);
+                                $_SESSION["email"]      = $email;
+                                $_SESSION["role"]       = "customer";
+                                header("Location: account.php");
+                                exit;
                             } 
                         else 
                             {
@@ -122,9 +126,8 @@ mysqli_close($con);
 <script>
     const res = "<?php echo $res; ?>";
     const msg = document.getElementById("msg");
-    if (res === "User added successfully!") {
-       window.location.href = "account.php";
-    } else if (res === "Account already exist!") {
+    
+     if (res === "Account already exist!") {
         msg.style.color = "#9b1c1c";
         msg.textContent = "Account already exist!";
     } else if (res === "Invalid email format") {

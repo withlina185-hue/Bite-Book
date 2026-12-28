@@ -73,7 +73,7 @@ $t4 = "CREATE TABLE IF NOT EXISTS Reservation(
     pre_choice ENUM('yes','no') NOT NULL,
     FOREIGN KEY (account_id) REFERENCES Account(account_id)
 )";
-if (!mysqli_query($con, $t3)) {
+if (!mysqli_query($con, $t4)) {
     echo("error" . mysqli_error($con));
 }
 
@@ -134,5 +134,6 @@ if(!mysqli_query($con,$t7))
 ('Lemon Dressing','Sauces',1.40,190,0,6,18)";
 if(!mysqli_query($con,$q1))
     echo("error".mysqli_error($con));
-?>
 */
+?>
+

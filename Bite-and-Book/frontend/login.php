@@ -1,4 +1,5 @@
 <?php
+session_start();
 $host="localhost";
 $username="root";
 $password="";
@@ -17,7 +18,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL))
     }  
 else
     { 
-        $q0="SELECT email,password,role FROM Account WHERE email='$email'";
+        $q0="SELECT  account_id,email,password,role FROM Account WHERE email='$email'";
         $result=mysqli_query($con,$q0);
         if(!$result)
             {
@@ -31,11 +32,19 @@ else
                             {
                                 if($rows["password"]==$password and $rows["role"]=="customer")
                                     {
-                                        $res="okcustomer";
+                                        $_SESSION["account_id"] = $rows["account_id"];
+                                        $_SESSION["email"]= $rows["email"];
+                                        $_SESSION["role"]= $rows["role"];
+                                        header("Location: account.php");
+                                        exit;
                                     }
                                 else if($rows["password"]==$password and $rows["role"]=="admin")
                                     {
-                                        $res="okadmin";
+                                        $_SESSION["account_id"] = $rows["account_id"];
+                                        $_SESSION["email"]= $rows["email"];
+                                        $_SESSION["role"]= $rows["role"];
+                                        header("Location: admin.php");
+                                        exit;
                                     }
                                 else
                                     {
@@ -53,7 +62,6 @@ else
                 }
     }
 }
-mysqli_close($con);
 
 ?>
 <!DOCTYPE html>
@@ -133,15 +141,7 @@ mysqli_close($con);
 const res = "<?php echo $res; ?>";
 const msg = document.getElementById("loginMsg");
 
-
-if (res === "okcustomer") {
-    window.location.href = "account.php";
-}
-else if (res === "okadmin") {
-    window.location.href = "admin.php";
-}
-
-else if (res === "Invalid password") {
+if (res === "Invalid password") {
     msg.style.color = "#9b1c1c";
     msg.textContent = "Invalid password";
 }
