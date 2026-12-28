@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <title>About Us - Bite & Book</title><!--Banan shatnawi-->
     <link rel="stylesheet" href="css/style.css">

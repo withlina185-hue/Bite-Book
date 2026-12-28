@@ -4,6 +4,7 @@ $username="root";
 $password="";
 $dbName="BiteBook";
 $con=mysqli_connect($host,$username,$password);
+
 if(!$con)
     die("Connection failed: " . mysqli_connect_error()."<br>");
 
@@ -12,7 +13,9 @@ if(mysqli_query($con,$db))
     echo("DataBase Created successfully<br>");
 else
     echo("DataBase failed".mysqli_error($con)."<br>");
+
 mysqli_close($con);
+
 $con=mysqli_connect($host,$username,$password,$dbName);
 if(!$con)
     die("Connection failed: " . mysqli_connect_error()."<br>");
@@ -59,6 +62,23 @@ if (!mysqli_query($con, $t3))
     echo("error" . mysqli_error($con));
 
 
+//reservation table
+$t4 = "CREATE TABLE IF NOT EXISTS Reservation(
+    res_id INT AUTO_INCREMENT PRIMARY KEY,
+    account_id INT NOT NULL,
+    res_date DATE NOT NULL,
+    res_time TIME NOT NULL,
+    guest_number INT NOT NULL CHECK (guest_number >= 1),
+    status ENUM('pending','confirmed','cancelled') NOT NULL DEFAULT 'pending',
+    pre_choice ENUM('yes','no') NOT NULL,
+    FOREIGN KEY (account_id) REFERENCES Account(account_id)
+)";
+if (!mysqli_query($con, $t3)) {
+    echo("error" . mysqli_error($con));
+}
+
+
+
 $t5="CREATE TABLE IF NOT EXISTS Ingredient (
     ingredient_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(50) NOT NULL UNIQUE,
@@ -100,7 +120,7 @@ if(!mysqli_query($con,$t7))
 
 
     
-$q1="INSERT IGNORE INTO Ingredient (name,category,price_per_100g,calories_per_100g,protein_per_100g,carbs_per_100g,fat_per_100g) VALUES
+/*$q1="INSERT IGNORE INTO Ingredient (name,category,price_per_100g,calories_per_100g,protein_per_100g,carbs_per_100g,fat_per_100g) VALUES
 ('Chicken','Protein',3.20,165,31,0,3.6),
 ('Beef','Protein',4.50,250,26,0,15),
 ('Tofu','Protein',2.60,144,17,3,9),
@@ -115,3 +135,4 @@ $q1="INSERT IGNORE INTO Ingredient (name,category,price_per_100g,calories_per_10
 if(!mysqli_query($con,$q1))
     echo("error".mysqli_error($con));
 ?>
+*/
