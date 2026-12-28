@@ -15,7 +15,9 @@ if(!$con)
   table {
     border-collapse: collapse;
     width: 100%;
-    border: 1px solid #542D29;
+    border: 1px solid #542d29c4;
+    font-family: 'Playfair Display', serif;
+    color: #381d1a;
 }
 th, td {
     border: 1px solid #542D29;
@@ -43,7 +45,7 @@ th, td {
     font-family: 'Playfair Display', serif;
     font-weight: 20px;
     font-size: 40px;margin-top:10px;margin-bottom:10px;">Welcome to the Admin Page</h2>
-<div style="width:100%;min-height:300px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;background-color:white;border:2px solid #542D29;border-radius:10px;margin-top:20px;padding:24px;box-sizing:border-box;">
+<div style="width:90%;min-height:300px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;background-color:white;border:2px solid rgba(84, 45, 41, 0.55);border-radius:10px;margin-top:20px;padding:24px;box-sizing:border-box;margin:20px auto;">
     <div style="width:90%;text-align:left;margin-bottom:16px;margin: top 5px;">
         <h4 style="font-family:'Playfair Display',serif;font-weight:bold;font-size:30px;color:#542D29;margin:0 0 5px 0;">Reservations for today</h4>
         <p style="font-family:'Playfair Display',serif;font-size:18px;color:#542D29;margin:0;opacity:0.85;">You can view all reservations for today in the table below.</p>
@@ -69,12 +71,12 @@ th, td {
     ?>
     </table>
 </div>
-<div style="display:flex; gap:20px; width:100%; align-items:stretch;">
-    <div style="flex:1; background:#fff; border:2px solid #542D29; border-radius:10px; padding:20px;">
+<div style="display:flex; gap:20px; width:90%; align-items:stretch;margin:20px auto;">
+    <div style="flex:1; background:#fff; border:2px solid rgba(84, 45, 41, 0.55); border-radius:10px; padding:20px;height:400px; margin-top:20px;">
         
     </div>
 
-    <div style="flex:1; background:#fff; border:2px solid #542D29; border-radius:10px; padding:20px;">
+    <div style="flex:1; background:#fff; border:2px solid rgba(84, 45, 41, 0.55); border-radius:10px; padding:20px;height:400px;margin-top:20px">
     </div>
 </div>
     
