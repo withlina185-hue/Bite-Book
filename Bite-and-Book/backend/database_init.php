@@ -63,7 +63,7 @@ if (!mysqli_query($con, $t3))
 
 
 //reservation table
-$t3 = "CREATE TABLE IF NOT EXISTS Reservation(
+$t4 = "CREATE TABLE IF NOT EXISTS Reservation(
     res_id INT AUTO_INCREMENT PRIMARY KEY,
     account_id INT NOT NULL,
     res_date DATE NOT NULL,
