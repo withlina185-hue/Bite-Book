@@ -1,8 +1,9 @@
 /*Banan Shatnawi*/
 
-//valid time and date
+var form = document.getElementById("rev_form");
 var dateInput = document.getElementById("rev_date");
 var timeInput = document.getElementById("rev_time");
+var msgEl = document.getElementById("msg");
 
 function format(num) {
     if (num < 10) {
@@ -12,61 +13,17 @@ function format(num) {
 }
 
 var now = new Date();
-var year = now.getFullYear();
-var month = format(now.getMonth() + 1);
-var day = format(now.getDate());
-var todaydate = year + "-" + month + "-" + day;
-
-var hours = format(now.getHours());
-var minutes = format(now.getMinutes());
-var currentTime = hours + ":" + minutes;
+var todaydate = now.getFullYear() + "-" + format(now.getMonth() + 1) + "-" + format(now.getDate());
 
 dateInput.min = todaydate;
-timeInput.min = currentTime;
 
-dateInput.value = todaydate;
-timeInput.value = currentTime;
+form.onsubmit = function (e) {
+    var live = new Date();
+    var liveTime = format(live.getHours()) + ":" + format(live.getMinutes());
 
-//continue button event
-document.getElementById("continue-btn").onclick = function () {
-    var date = dateInput.value;
-    var time = timeInput.value;
-    var guests = document.getElementById("num_guest").value;
-
-    if (date === "" || time === "" || guests === "" || guests < 1) {
-        document.getElementById("msg").innerHTML = "Please fill in all fields and enter at least 1 guest.";
-        return;
+    if (dateInput.value === todaydate && timeInput.value < liveTime) {
+        e.preventDefault();
+        msgEl.textContent = "Please choose a time from now onward.";
+        return false;
     }
-
-    if (date < todaydate) {
-        document.getElementById("msg").innerHTML = "Please choose today or a future date.";
-        return;
-    }
-
-    if (date === todaydate && time < currentTime) {
-        document.getElementById("msg").innerHTML = "Please choose a time from now onward.";
-        return;
-    }
-
-    document.getElementById("msg").innerHTML = "";
-
-    var page = "login.html";
-    if (document.getElementById("preorder_yes").checked) {
-        page = "menu.html";
-    }
-
-    var confirmed = window.confirm(
-        "Reservation Details:\n" +
-        "Date: " + date + "\n" +
-        "Time: " + time + "\n" +
-        "Guests: " + guests + "\n" +
-        "Redirecting to: " + page
-    );
-
-    if (!confirmed) {
-        document.getElementById("msg").innerHTML = "Edit your details and click Continue again.";
-        return;
-    }
-
-    window.location = page;
 };
