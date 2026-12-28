@@ -120,7 +120,7 @@ if(!mysqli_query($con,$t7))
 
 
     
-/*$q1="INSERT IGNORE INTO Ingredient (name,category,price_per_100g,calories_per_100g,protein_per_100g,carbs_per_100g,fat_per_100g) VALUES
+$q1="INSERT IGNORE INTO Ingredient (name,category,price_per_100g,calories_per_100g,protein_per_100g,carbs_per_100g,fat_per_100g) VALUES
 ('Chicken','Protein',3.20,165,31,0,3.6),
 ('Beef','Protein',4.50,250,26,0,15),
 ('Tofu','Protein',2.60,144,17,3,9),
@@ -135,4 +135,3 @@ if(!mysqli_query($con,$t7))
 if(!mysqli_query($con,$q1))
     echo("error".mysqli_error($con));
 ?>
-*/
