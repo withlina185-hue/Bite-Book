@@ -1,3 +1,66 @@
+<?php
+session_start();
+$con=mysqli_connect("localhost","root","","BiteBook");
+if(!$con)
+    die("Connection failed: " . mysqli_connect_error());
+
+if(!isset($_SESSION["account_id"]))
+{
+    header("Location: login.php");
+    exit;
+}
+$res="";
+
+if($_SERVER["REQUEST_METHOD"]=="POST" && !empty($_POST["grams"]))
+{
+    $account=(int)$_SESSION["account_id"];
+    $type=$_POST["meal-type"];
+    if($type!="Bowl" && $type!="Salad" && $type!="Sandwich")
+        die("Wrong meal type");
+
+    $weight=0;
+    $total=0;
+    foreach($_POST["grams"] as $id => $grams)     // احسبي الوزن والسعر
+    {
+        $id=(int)$id;
+        $grams=(int)$grams;
+        $result=mysqli_query($con,"SELECT price_per_100g FROM Ingredient WHERE ingredient_id=$id");
+        $rows=mysqli_fetch_assoc($result);
+        $weight=$weight+$grams;
+        $total=$total+$rows["price_per_100g"]*$grams/100;
+    }
+
+    $q1="INSERT INTO Custom_Meal (account_id,meal_type,total_weight,total_price) VALUES ($account,'$type',$weight,$total)";
+    if(!mysqli_query($con,$q1))
+        die("error".mysqli_error($con));
+    $meal_id=mysqli_insert_id($con);              // رقم الوجبة الجديدة
+
+    foreach($_POST["grams"] as $id => $grams)     // احفظي مكوناتها
+    {
+        $id=(int)$id;
+        $grams=(int)$grams;
+        mysqli_query($con,"INSERT INTO Meal_Ingredient (meal_id,ingredient_id,weight_grams) VALUES ($meal_id,$id,$grams)");
+    }
+
+    mysqli_query($con,"INSERT INTO Orders (account_id,total_price) VALUES ($account,$total)");
+    $order_id=mysqli_insert_id($con);
+    mysqli_query($con,"INSERT INTO Order_Custom_Meal (order_id,meal_id,unit_price) VALUES ($order_id,$meal_id,$total)");
+    $res="Your order was saved!";
+}
+
+
+
+$ingredientRows=[];
+$result=mysqli_query($con,"SELECT * FROM Ingredient");
+while($rows=mysqli_fetch_assoc($result))
+{
+    $ingredientRows[]=[$rows["name"], $rows["category"], $rows["price_per_100g"]*100,
+        $rows["calories_per_100g"]*1, $rows["protein_per_100g"]*1,
+        $rows["carbs_per_100g"]*1, $rows["fat_per_100g"]*1, $rows["ingredient_id"]*1];
+}
+?>
+
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,6 +70,7 @@
   <link rel="stylesheet" href="css/bite-pages.css">
   <link rel="stylesheet" href="css/bite-responsive.css">
   <link rel="stylesheet" href="css/navstyle.css">
+  <script>const ingredientRows = <?php echo json_encode($ingredientRows); ?>;</script>
   <script src="js/build-meal.js" defer></script>
 </head>
 <body class="bite-pages">
@@ -50,9 +114,15 @@
         <h3>Nutrition estimate</h3>
         <dl class="nutrition"><div><dt>Calories</dt><dd id="calories">0 kcal</dd></div><div><dt>Protein</dt><dd id="protein">0 g</dd></div><div><dt>Carbs</dt><dd id="carbs">0 g</dd></div><div><dt>Fat</dt><dd id="fat">0 g</dd></div></dl>
         <div class="total"><span>Total</span><strong id="total" aria-live="polite">$0.00</strong></div>
-        <button class="button add-cart" id="add-cart" disabled>Add to cart</button>
+
+    <form id="order-form" method="POST" action="build-meal.php">
+    <div id="hidden-inputs"></div>
+    <button type="submit" class="button add-cart" id="add-cart" disabled>Order meal</button>
+    </form>
+   <p><?php echo $res; ?></p>
+  
         <p id="meal-status" role="status"></p>
-        <a href="account.html#orders" id="view-bag" hidden>View your bag</a>
+        <a href="account.php#orders" id="view-bag" hidden>View your bag</a>
       </aside>
     </div>
   </main>
