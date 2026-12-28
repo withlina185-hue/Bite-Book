@@ -37,8 +37,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST")
                         $q1 = "INSERT INTO Account (fname, lname, email, password) VALUES ('$fname', '$lname', '$email', '$password')";
                         if (mysqli_query($con, $q1)) 
                             {   $_SESSION["account_id"] = mysqli_insert_id($con);
-                                $_SESSION["email"]      = $email;
-                                $_SESSION["role"]       = "customer";
+                                $_SESSION["email"]= $email;
+                                $_SESSION["role"]= "customer";
                                 header("Location: account.php");
                                 exit;
                             } 
