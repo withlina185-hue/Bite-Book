@@ -70,7 +70,7 @@ while($rows=mysqli_fetch_assoc($result))
         <div class="total"><span>Total</span><strong id="total" aria-live="polite">$0.00</strong></div>
         <button class="button add-cart" id="add-cart" disabled>Add to cart</button>
         <p id="meal-status" role="status"></p>
-        <a href="account.html#orders" id="view-bag" hidden>View your bag</a>
+        <a href="account.php#orders" id="view-bag" hidden>View your bag</a>
       </aside>
     </div>
   </main>
